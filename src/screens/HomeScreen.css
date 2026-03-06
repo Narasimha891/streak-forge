@@ -1,0 +1,266 @@
+.home-screen {
+    padding: 20px 20px 0;
+}
+
+/* Header */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.home-brand {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.home-greeting {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.home-greeting span {
+    display: inline-block;
+    animation: wave 1.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.home-bell {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.home-bell-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-green);
+    border-radius: 50%;
+}
+
+/* Streak Card */
+.home-streak-card {
+    position: relative;
+    background: var(--gradient-streak);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.home-streak-card-glow {
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.home-streak-info {
+    z-index: 1;
+}
+
+.home-streak-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.home-streak-number {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.home-streak-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.home-streak-flame {
+    color: #FFD700;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+}
+
+.home-streak-sub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.home-streak-badge {
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.home-streak-badge-inner {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Sections */
+.home-section {
+    margin-bottom: 24px;
+}
+
+.home-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.home-section-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.home-view-all {
+    font-size: 12px;
+    color: var(--accent-green);
+    font-weight: 500;
+}
+
+/* Habit Cards */
+.home-habits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.home-habit-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    animation: slideUp 0.4s ease forwards;
+    opacity: 0;
+}
+
+.home-habit-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+}
+
+.home-habit-card.completed {
+    border-color: rgba(0, 230, 118, 0.2);
+    background: rgba(0, 230, 118, 0.03);
+}
+
+.home-habit-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.home-habit-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-habit-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.home-habit-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-habit-check {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.home-habit-check.checked {
+    animation: checkBounce 0.3s ease;
+}
+
+@keyframes checkBounce {
+    0% {
+        transform: scale(0.5);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Chart */
+.home-chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px 8px 8px;
+}

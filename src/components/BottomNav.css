@@ -1,0 +1,96 @@
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    z-index: 100;
+    padding: 0 16px 8px;
+    background: linear-gradient(to top, var(--bg-primary) 60%, transparent);
+    pointer-events: none;
+}
+
+.bottom-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    padding: 8px 8px;
+    backdrop-filter: blur(20px);
+    pointer-events: all;
+    box-shadow: var(--shadow-elevated);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.bottom-nav-item:hover {
+    color: var(--text-secondary);
+}
+
+.bottom-nav-item.active {
+    color: var(--accent-green);
+}
+
+.bottom-nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: var(--accent-green);
+    border-radius: 50%;
+}
+
+.bottom-nav-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.bottom-nav-add {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    box-shadow: 0 4px 20px rgba(0, 230, 118, 0.3);
+    transition: all var(--transition-normal);
+    margin: -8px 0;
+    position: relative;
+}
+
+.bottom-nav-add::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: rgba(0, 230, 118, 0.1);
+    z-index: -1;
+}
+
+.bottom-nav-add:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(0, 230, 118, 0.4);
+}
+
+.bottom-nav-add:active {
+    transform: scale(0.95);
+}
