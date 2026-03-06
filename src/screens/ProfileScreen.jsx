@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
-import { ChevronLeft, Share2, Moon, Bell, Globe, User, LogOut, ChevronRight, Flame, Award, Check, X } from 'lucide-react';
+import { ChevronLeft, Share2, Moon, Bell, Globe, User, LogOut, ChevronRight, Flame, Award, Check, X, ListChecks } from 'lucide-react';
 import './ProfileScreen.css';
 
 const LANGUAGES = [
@@ -176,6 +176,14 @@ export default function ProfileScreen() {
             {/* Account */}
             <div className="prof-section">
                 <h3 className="prof-section-title">ACCOUNT</h3>
+
+                <div className="prof-row" onClick={() => navigate('/home')} id="my-habits-btn">
+                    <div className="prof-row-left">
+                        <span className="prof-row-icon habits"><ListChecks size={18} /></span>
+                        <span>My Habits</span>
+                    </div>
+                    <ChevronRight size={16} className="prof-row-arrow" />
+                </div>
 
                 <div className="prof-row" id="edit-profile">
                     <div className="prof-row-left">

@@ -172,6 +172,12 @@
     font-size: 12px;
     color: var(--accent-green);
     font-weight: 500;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.home-view-all:hover {
+    opacity: 0.8;
 }
 
 /* Habit Cards */

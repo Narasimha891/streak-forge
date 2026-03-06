@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useHabits } from '../context/HabitContext';
 import { useUser } from '../context/UserContext';
-import { Bell, Dumbbell, Footprints, Beef, Moon, CheckCircle2, ChevronRight, Flame } from 'lucide-react';
+import { Bell, Dumbbell, Footprints, Beef, Moon, CheckCircle2, ChevronRight, Flame, Book, Code, Sunrise, Heart, Droplets, Brain } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from 'recharts';
 import AddHabitModal from '../components/AddHabitModal';
 import StepCounter from '../components/StepCounter';
@@ -12,16 +12,23 @@ const ICON_MAP = {
     footprints: Footprints,
     beef: Beef,
     moon: Moon,
+    'book-open': Book,
+    code: Code,
+    sunrise: Sunrise,
+    heart: Heart,
+    droplets: Droplets,
+    brain: Brain,
 };
 
 export default function HomeScreen() {
     const { habits, toggleCompletion, getCurrentStreak, getWeeklyData } = useHabits();
     const { user } = useUser();
     const [showAddModal, setShowAddModal] = useState(false);
+    const [showAll, setShowAll] = useState(false);
     const today = new Date().toISOString().split('T')[0];
     const streak = getCurrentStreak();
     const weeklyData = getWeeklyData();
-    const dailyHabits = habits.slice(0, 4);
+    const dailyHabits = showAll ? habits : habits.slice(0, 4);
 
     return (
         <div className="home-screen fade-in">
@@ -62,7 +69,9 @@ export default function HomeScreen() {
             <div className="home-section">
                 <div className="home-section-header">
                     <h2 className="home-section-title">Daily Habits</h2>
-                    <button className="home-view-all">View All</button>
+                    <button className="home-view-all" onClick={() => setShowAll(prev => !prev)} id="view-all-btn">
+                        {showAll ? 'Show Less' : 'View All'}
+                    </button>
                 </div>
 
                 <div className="home-habits-list">
